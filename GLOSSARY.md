@@ -19,7 +19,14 @@
 | 存储程序计算机 | stored-program computer | 指令与数据同存于存储器、顺序执行的计算机 |
 | 体系结构 | architecture | 程序员看到的抽象视图，即 ISA |
 | 组成 | organization | 体系结构的具体实现方式，即微体系结构 |
-| 摩尔定律 | Moore's law | 集成电路上晶体管数量约每两年翻一番 |
+| 微体系结构 | microarchitecture | 一种 ISA 的实现方式，关注处理器内部设计（Cache、流水线） |
+| 系统体系结构 | system architecture | 关注含处理器、存储器、总线、外设的整个系统如何组织 |
+| 寄存器 | register | CPU 内存放一个数据单位或一个字的存储单元，按位数描述 |
+| 机器码 | machine code | 二进制 0/1 串，每种计算机只认自己的一套 |
+| 汇编语言 | assembly language | 人类可读的机器码，如 `ADD R0, TIME` |
+| 时钟 | clock | 产生等间隔脉冲给计算机内所有事件定序，f = 1/T |
+| 同步 / 异步事件 | synchronous / asynchronous event | 由时钟触发 / 任何时刻都可能发生 |
+| 摩尔定律 | Moore's law | 集成电路集成度约每 18 个月翻一番，属经验观察 |
 
 ## 第 2 章（待补充）
 
