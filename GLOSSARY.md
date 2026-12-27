@@ -59,22 +59,72 @@
 | 满下降栈 | FD (full descending) | SP 指向栈顶元素、向低地址生长；本书采用 |
 | 栈指针 | SP (stack pointer) | ARM 的 r13，指向栈顶邻域 |
 
-## 第 4–5 章（待补充）
+## 第 4 章
 
 | 中文 | 英文 | 说明 |
 | --- | --- | --- |
-| 栈帧 | stack frame | 子程序调用时在栈上分配的工作区 |
+| 绑定 | binding | 把变量名与存储位置关联起来的过程 |
+| 作用域 | scope | 变量在程序内可见或可访问的范围 |
+| 激活记录 | activation record | 一次过程调用所需的全部信息，也叫帧 |
+| 栈帧 | stack frame / SF | 栈顶那块临时存储区，存放参数、局部变量、旧 FP、返回地址 |
+| 帧指针 | FP (frame pointer) | 指向当前栈帧的底，过程内固定不变；ARM 约定 r11 |
+| 动态分配 | dynamic allocation | 运行时分配存储，允许递归；静态分配则不允许 |
+| 传值 | call-by-value | 传递参数值的拷贝，过程内修改不影响调用者 |
+| 传引用 | call-by-reference | 传递参数地址，过程内修改影响调用者 |
+| 过程调用标准 | APCS | ARM 的寄存器使用与传参约定，C 编译器遵循 |
+| 分体寄存器 | banked register | 每个特权模式下私有的一份 r13/r14（FIQ 还有 r8–r12） |
+| 保存程序状态寄存器 | SPSR | 异常发生时保存当前 CPSR 的副本 |
+| 异常向量表 | exception vector table | 每种异常对应的入口地址表，ARM 从 0x00000000 起 |
+| 双精度移位 | double-precision shift | 跨两个寄存器连续移位，用于多精度运算（IA32 的 shld/shrd） |
+| 位字段 | bit field | 任意长度的位串，用宽度和偏移定义 |
+| 存储器间接寻址 | memory indirect addressing | 寄存器指向存储器中的指针，再间接访问操作数 |
+| 前变址 / 后变址 | pre-indexed / post-indexed | 索引在第一次寻址时用 / 在第二次寻址时用 |
 | 压缩指令编码 | Thumb / MIPS16 | 16 位压缩指令换代码密度 |
-| 向量处理 | SIMD | 单指令多数据，数据并行 |
+| 变长指令 | variable-length instruction | 指令字长按操作数需要变化，节省存储但难取指译码 |
 
-## 第 6 章（待补充）
+## 第 5 章
 
 | 中文 | 英文 | 说明 |
 | --- | --- | --- |
-| 数据通路 | datapath | 处理器内部传送与处理数据的部件集合 |
-| 微程序 | microprogram | 把控制信号组织成微指令序列的控制方式 |
-| 硬布线控制 | hardwired control | 用组合逻辑直接产生控制信号的方式 |
+| 短向量操作 | short vector operation | 对一组少量数据元素做同样的简单运算 |
+| 单指令多数据 | SIMD | 一条指令并行处理多个数据元素 |
+| 有损压缩 | lossy compression | 允许丢弃人感知不到的信息以大幅压缩 |
+| 离散余弦变换 | DCT | JPEG/MP3 把空域（时域）转换到频域的变换 |
+| 心理声学编码 | psychoacoustic coding | 利用掩蔽效应删除听不出来的声音成分 |
+| 乘累加 | MAC (multiply-accumulate) | 一次完成乘法与累加，DSP 与 SIMD 的核心操作 |
+| 哈佛结构 | Harvard architecture | 指令与数据分开存放、可并行访问 |
+| 饱和运算 | saturation arithmetic | 溢出时取上限/下限而不回绕 |
+| 封装运算 | wraparound | 溢出时从最大值回滚到最小值 |
+| 掩码 | mask | 全 1/全 0 的比较结果，用于实现无分支选择 |
+| 寄存器别名 | register alias | 同一物理寄存器两个名字，如 MMX 复用浮点寄存器 |
+| 色度键控 | chroma keying | 按颜色抠图合成两幅图像，用掩码无分支实现 |
+| 裁剪 | clipping | 把值限制在 [low, high] 内 |
+
+## 第 6 章
+
+| 中文 | 英文 | 说明 |
+| --- | --- | --- |
+| 映射只读存储器 | mapping ROM | 把机器指令操作码翻译为微程序入口地址的查找表 |
+| 控制存储器 | control store | 存放微指令的 ROM |
+| 微指令 | microinstruction | 一组控制信号的编码，含控制字段、下条地址、条件选择 |
+| 微操作 | micro-operation | 硬件原语动作，如把某寄存器放到某条总线上 |
+| 水平编码 / 垂直编码 | horizontal / vertical encoding | 每位直接控制一门 / 用字段加译码器选择 |
+| 毫微程序设计 | nanoprogramming | 控制存储器存指针、微指令另存一处，压缩微代码 |
+| 直通处理器 | flow-through processor | 单周期 RISC，指令从 PC 一路流到数据存储器 |
+| 多端口寄存器文件 | multiport register file | 可同时读两个源、写一个目的的寄存器阵列 |
 | 流水线 | pipeline | 把指令执行拆成多级重叠执行的实现技术 |
+| 加速比 | speedup ratio | 流水线与非流水线执行时间之比，上界为级数 n |
 | 冒险 | hazard | 阻碍流水线连续执行的相关性冲突 |
-| 分支预测 | branch prediction | 在分支结果确定前猜测走向的技术 |
-| 分支目标缓冲 | branch target buffer | 缓存分支目标地址与历史信息的硬件结构 |
+| 结构冒险 | structure hazard | 两个事件同时请求同一资源 |
+| 数据冒险 | data hazard | 依赖仍在流水线中的前一条指令的结果 |
+| 控制冒险 | control hazard | 分支转移成功导致已取指令全部作废 |
+| 气泡 / 暂停 | bubble / stall | 流水线中被作废或冻结的空拍 |
+| 内部定向 | internal forwarding | 把 ALU 输出直接送给下一条指令，绕过寄存器文件 |
+| 延迟分支 | delayed branch | 分支后那条指令总被执行，用来填掉一拍开销 |
+| 分支开销 | branch penalty | 因分支产生的额外时钟周期数 |
+| 分支预测 | branch prediction | 在分支结果确定前猜测走向 |
+| 分支目标缓冲 | BTB (branch target buffer) | 缓存分支地址、预测位与目标地址的硬件结构 |
+| 饱和计数器 | saturating counter | 两位分支预测状态机，单次错误不改判 |
+| 两级分支预测 | two-level branch prediction | 用分支历史索引状态机表，两级分别管位置与模式 |
+| 分支模式历史 | BPH | 记录最近若干次分支结果的移位寄存器，即路径签名 |
+| gshare | gshare | 用异或把 PC 低位与全局历史合成 PHT 索引 |
