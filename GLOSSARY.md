@@ -31,17 +31,41 @@
 | 符号及值表示法 | sign-and-magnitude | 最高位为符号位、其余为数值的表示法 |
 | IEEE 浮点数 | IEEE floating point | 由符号、阶码、尾数构成的实数表示标准 |
 
-## 第 3–5 章（待补充）
+## 第 3 章
 
 | 中文 | 英文 | 说明 |
 | --- | --- | --- |
-| 指令集体系结构 | ISA (instruction set architecture) | 软硬件之间的契约 |
-| 寻址方式 | addressing mode | 指令中操作数地址的给出方式 |
-| 指令格式 | instruction format | 指令中操作码与操作数地址的字段划分 |
-| 加载/存储指令 | load / store instruction | 访问存储器的唯一入口，RISC 的标志性设计 |
-| 链接寄存器 | link register | 保存子程序返回地址的寄存器 |
-| 栈 | stack | 后进先出的存储区，用于保存返回地址与局部数据 |
-| 端序 | endianness | 多字节数据在存储器中的字节排列顺序 |
+| 指令集体系结构 | ISA (instruction set architecture) | 软硬件之间的契约，由寄存器集、寻址方式、指令格式组成 |
+| 程序计数器 | PC (program counter) | 保存下一条指令地址；ARM 中 PC = 当前指令地址 + 8 |
+| 指令寄存器 | IR (instruction register) | 存放当前正在执行的指令，程序员不可见 |
+| 存储器地址/数据寄存器 | MAR / MBR | 访存地址与数据的中转，程序员不可见 |
+| 条件码寄存器 | CCR / CPSR | 保存 Z/N/C/V 状态位；ARM 叫 CPSR |
+| 链接寄存器 | LR (link register) | ARM 的 r14，存子程序返回地址 |
+| 流控制 | flow control | 改变指令顺序执行的机制：分支、调用、返回、中断 |
+| 条件执行 | conditional execution | ARM 每条指令可带条件，条件假则当空操作 |
+| 立即数寻址 | immediate / literal addressing | 操作数在指令里，是常量 |
+| 直接寻址 | direct / absolute addressing | 操作数地址在指令里；ARM 不支持 |
+| 寄存器间接寻址 | register indirect addressing | 指令给出指向操作数的寄存器（指针） |
+| 前索引 | pre-indexed | 访问前把偏移加到基址；带 ! 则写回 |
+| 后索引 | post-indexed | 先按基址访问，再更新基址 |
+| PC 相对寻址 | PC-relative addressing | 以 PC 为基址，代码可重定位 |
+| 桶形移位器 | barrel shifter | 组合逻辑实现移位，不增加时钟周期 |
+| 分支并链接 | BL (branch with link) | 跳转并把返回地址存入 LR |
+| 叶子程序 | leaf routine | 不调用其他子程序的子程序，可用 LR 直接返回 |
+| 端格式 | endianness | 字内字节顺序：大端（高字节在低地址）/ 小端 |
+| 对齐 | alignment | 数据地址必须是其大小的整数倍 |
+| 符号扩展 | sign extension | 把小位宽有符号数扩展到更宽，保持值不变 |
+| 块移动指令 | STM / LDM | 一条指令在寄存器组与存储器间搬运数据 |
+| 满下降栈 | FD (full descending) | SP 指向栈顶元素、向低地址生长；本书采用 |
+| 栈指针 | SP (stack pointer) | ARM 的 r13，指向栈顶邻域 |
+
+## 第 4–5 章（待补充）
+
+| 中文 | 英文 | 说明 |
+| --- | --- | --- |
+| 栈帧 | stack frame | 子程序调用时在栈上分配的工作区 |
+| 压缩指令编码 | Thumb / MIPS16 | 16 位压缩指令换代码密度 |
+| 向量处理 | SIMD | 单指令多数据，数据并行 |
 
 ## 第 6 章（待补充）
 
